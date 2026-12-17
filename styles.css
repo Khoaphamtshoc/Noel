@@ -87,7 +87,7 @@ button { color: inherit; }
   overflow: hidden;
   background: radial-gradient(ellipse at 50% 58%, #221521 0%, #100f19 48%, #080a12 100%);
 }
-.opening-sequence[hidden], .sequence-skip[hidden] { display: none; }
+.opening-sequence[hidden], .sequence-skip[hidden], .reopen-letter[hidden] { display: none; }
 .opening-sequence::before {
   position: absolute;
   inset: 0;
@@ -108,27 +108,39 @@ button { color: inherit; }
   animation: stars-breathe 3.4s ease-in-out infinite alternate;
 }
 .sequence-room { position: relative; z-index: 1; display: block; width: min(100%, 1200px); max-height: 78svh; overflow: visible; }
-.room-window, .room-rug, .room-fireplace, .room-wreath, .room-tree, .room-greeting { opacity: 0; transform-box: fill-box; transform-origin: center; }
-.room-window { animation: room-materialize .85s cubic-bezier(.2,.75,.2,1) .35s both; }
-.room-rug { animation: room-materialize .85s cubic-bezier(.2,.75,.2,1) 1.5s both; }
-.room-fireplace { animation: room-materialize .95s cubic-bezier(.2,.75,.2,1) 2.55s both; }
-.room-wreath { animation: room-materialize .85s cubic-bezier(.2,.75,.2,1) 3.65s both; }
-.room-tree { animation: room-materialize 1s cubic-bezier(.2,.75,.2,1) 4.8s both; }
-.room-greeting { animation: room-materialize 1.1s cubic-bezier(.2,.75,.2,1) 6s both; }
-.room-greeting text { animation: greeting-glow 2.2s ease-in-out 7s infinite alternate; }
-.sequence-caption { position: absolute; z-index: 2; bottom: clamp(30px, 7vh, 64px); margin: 0; color: rgba(230, 217, 181, .62); font-size: 8px; letter-spacing: .24em; opacity: 0; animation: caption-in .7s ease 6.6s both; }
-.sequence-skip, .scene-snow-control { position: absolute; z-index: 13; top: 24px; display: inline-flex; gap: 9px; align-items: center; padding: 10px 13px; border: 1px solid rgba(230, 217, 181, .26); border-radius: 999px; background: rgba(10, 13, 18, .52); color: rgba(245, 237, 218, .8); font-size: 10px; letter-spacing: .08em; cursor: pointer; transition: background .2s ease, color .2s ease, opacity .3s ease; }
-.sequence-skip { right: clamp(20px, 4vw, 56px); }
+.room-art, .room-trace, .greeting-accents { transform-box: fill-box; transform-origin: center; }
+.opening-sequence:not(.is-complete) .room-art,
+.opening-sequence:not(.is-complete) .greeting-accents { opacity: 0; }
+.opening-sequence:not(.is-complete) .room-tree .room-art { clip-path: url(#treeRevealClip); }
+.opening-sequence:not(.is-complete) .greeting-text { clip-path: url(#greetingRevealClip); }
+.room-trace { opacity: 0; }
+.room-trace .trace-path { stroke-width: 2.2; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.trace-window { stroke: #f27564; filter: drop-shadow(0 0 6px rgba(242, 117, 100, .75)); }
+.trace-rug { stroke: #ea6a59; filter: drop-shadow(0 0 6px rgba(234, 106, 89, .75)); }
+.trace-fireplace { stroke: #f4ae66; filter: drop-shadow(0 0 7px rgba(244, 174, 102, .75)); }
+.trace-wreath { stroke: #7ae096; filter: drop-shadow(0 0 6px rgba(122, 224, 150, .7)); }
+.trace-tree { stroke: #7be08e; filter: drop-shadow(0 0 7px rgba(123, 224, 142, .72)); }
+.room-greeting.is-lit .greeting-text,
+.opening-sequence.is-complete .greeting-text { animation: greeting-glow 2.2s ease-in-out infinite alternate; }
+.magic-orb { transform-box: fill-box; transform-origin: center; }
+.magic-orb-star { transform-box: fill-box; transform-origin: center; animation: orb-star-spin 3.2s linear infinite; }
+.sequence-caption { position: absolute; z-index: 2; bottom: clamp(30px, 7vh, 64px); margin: 0; color: rgba(230, 217, 181, .62); font-size: 8px; letter-spacing: .24em; opacity: 0; transition: opacity .75s ease, transform .75s ease; transform: translateY(6px); }
+.sequence-caption.is-visible,
+.opening-sequence.is-complete .sequence-caption { opacity: 1; transform: translateY(0); }
+.sequence-skip, .reopen-letter, .scene-snow-control { position: absolute; z-index: 13; top: 24px; display: inline-flex; gap: 9px; align-items: center; padding: 10px 13px; border: 1px solid rgba(230, 217, 181, .26); border-radius: 999px; background: rgba(10, 13, 18, .52); color: rgba(245, 237, 218, .8); font-size: 10px; letter-spacing: .08em; cursor: pointer; transition: background .2s ease, color .2s ease, opacity .3s ease; }
+.sequence-skip, .reopen-letter { right: clamp(20px, 4vw, 56px); }
 .scene-snow-control { left: clamp(20px, 4vw, 56px); }
 .scene:not(.is-presentation) .scene-snow-control { right: clamp(24px, 6.4vw, 104px); left: auto; }
-.sequence-skip:hover { background: rgba(244, 235, 214, .12); color: #fff9e8; }
-.sequence-skip:focus-visible, .scene-snow-control:focus-visible { outline: 2px solid #f0d395; outline-offset: 4px; }
-.opening-sequence.is-complete .room-window,
-.opening-sequence.is-complete .room-rug,
-.opening-sequence.is-complete .room-fireplace,
-.opening-sequence.is-complete .room-wreath,
-.opening-sequence.is-complete .room-tree,
-.opening-sequence.is-complete .room-greeting { opacity: 1; filter: none; transform: none; animation: none; }
+.sequence-skip:hover, .reopen-letter:hover { background: rgba(244, 235, 214, .12); color: #fff9e8; }
+.sequence-skip:focus-visible, .reopen-letter:focus-visible, .scene-snow-control:focus-visible { outline: 2px solid #f0d395; outline-offset: 4px; }
+.opening-sequence.is-complete .room-art { filter: none !important; }
+.opening-sequence.is-complete .room-art,
+.opening-sequence.is-complete .greeting-text,
+.opening-sequence.is-complete .greeting-accents { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.opening-sequence.is-complete .room-trace,
+.opening-sequence.is-complete .magic-orb,
+.opening-sequence.is-complete .magic-trail,
+.opening-sequence.is-complete .impact-glow { opacity: 0 !important; display: none; }
 .sequence-skip.is-ending { opacity: 0; pointer-events: none; }
 .scene.is-presentation .topbar, .scene.is-presentation .hero, .scene.is-presentation .footer { display: none; }
 
@@ -143,8 +155,7 @@ button { color: inherit; }
 .wreath-light.light-f, .tree-light.light-f { animation-delay: .38s; }
 .tree-star { transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 5px rgba(255, 216, 120, .72)); animation: star-shimmer 1.8s ease-in-out infinite alternate; }
 
-@keyframes room-materialize { from { opacity: 0; filter: blur(8px); transform: translateY(13px) scale(.97); } to { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); } }
-@keyframes caption-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes orb-star-spin { from { transform: rotate(0deg) scale(.92); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(.92); } }
 @keyframes sequence-out { to { opacity: 0; visibility: hidden; } }
 @keyframes stars-breathe { from { opacity: .28; } to { opacity: .72; } }
 @keyframes fire-glow { from { opacity: .48; transform: scale(.96); } to { opacity: .92; transform: scale(1.06); } }
@@ -342,7 +353,7 @@ h1 em { color: #d9bb84; font-weight: 500; }
   .topbar { min-height: 63px; padding: 0 20px; }
   .sequence-room { width: 138vw; max-width: none; max-height: 70svh; transform: translateY(-1.5vh); }
   .sequence-caption { bottom: 58px; width: 100%; text-align: center; font-size: 7px; letter-spacing: .16em; }
-  .sequence-skip { top: 16px; right: 16px; padding: 8px 10px; font-size: 9px; }
+  .sequence-skip, .reopen-letter { top: 16px; right: 16px; padding: 8px 10px; font-size: 9px; }
   .wordmark span:last-child { font-size: 8px; letter-spacing: .13em; }
   .snow-toggle { font-size: 8px; }
   .hero { width: 100%; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 0; padding: 37px 20px 31px; }
@@ -392,7 +403,9 @@ h1 em { color: #d9bb84; font-weight: 500; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .room-window, .room-rug, .room-fireplace, .room-wreath, .room-tree, .room-greeting { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; }
-  .sequence-caption { opacity: 1 !important; animation: none !important; }
+  .room-window, .room-rug, .room-fireplace, .room-wreath, .room-tree, .room-greeting,
+  .room-art, .greeting-text, .greeting-accents { opacity: 1 !important; transform: none !important; filter: none !important; animation: none !important; clip-path: none !important; }
+  .room-trace, .magic-orb, .magic-trail, .impact-glow { display: none !important; }
+  .sequence-caption { opacity: 1 !important; transform: none !important; animation: none !important; }
   .letter-card h2, .letter-body p, .letter-signoff { opacity: 1 !important; transform: none !important; }
 }

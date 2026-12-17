@@ -45,6 +45,29 @@
               <feGaussianBlur stdDeviation="5" result="blur" />
               <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
             </filter>
+            <radialGradient id="magicOrbOuter">
+              <stop offset="0" stop-color="#fffef2" stop-opacity=".98" />
+              <stop offset=".22" stop-color="#ffe785" stop-opacity=".86" />
+              <stop offset=".52" stop-color="#f3b247" stop-opacity=".38" />
+              <stop offset=".8" stop-color="#e38226" stop-opacity=".1" />
+              <stop offset="1" stop-color="#e38226" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="magicOrbCore">
+              <stop offset="0" stop-color="#ffffff" stop-opacity="1" />
+              <stop offset=".45" stop-color="#fff3b5" stop-opacity=".94" />
+              <stop offset="1" stop-color="#ffd05c" stop-opacity="0" />
+            </radialGradient>
+            <radialGradient id="impactBloom">
+              <stop offset="0" stop-color="#ffe89c" stop-opacity=".85" />
+              <stop offset=".38" stop-color="#f19e49" stop-opacity=".34" />
+              <stop offset="1" stop-color="#c94b38" stop-opacity="0" />
+            </radialGradient>
+            <clipPath id="treeRevealClip">
+              <rect id="treeClipRect" x="760" y="185" width="320" height="445" />
+            </clipPath>
+            <clipPath id="greetingRevealClip">
+              <rect id="greetingClipRect" x="360" y="0" width="0" height="145" />
+            </clipPath>
           </defs>
 
           <rect width="1200" height="700" fill="#0a0a12" />
@@ -58,81 +81,129 @@
           </g>
 
           <g class="room-window">
-            <rect x="138" y="222" width="143" height="210" rx="5" fill="#64232c" />
-            <rect x="151" y="235" width="117" height="184" fill="#9d3737" />
-            <rect x="161" y="245" width="97" height="164" fill="url(#roomSky)" />
-            <path d="M161 376 Q202 363 258 380 V409 H161Z" fill="#c1d9e6" opacity=".78" />
-            <path d="M161 387 Q192 378 221 387 T258 385 V409 H161Z" fill="#eef2ee" opacity=".8" />
-            <path d="M209.5 245 V409 M161 326 H258" stroke="#b96554" stroke-width="8" />
-            <path d="M145 222 Q164 236 171 247 V421 Q154 414 145 394Z M274 222 Q257 235 250 247 V421 Q267 411 274 394Z" fill="#a53b3d" />
-            <path d="M151 238 Q160 246 166 254 M267 238 Q260 246 255 254" fill="none" stroke="#d87b62" stroke-width="3" opacity=".7" />
-            <circle cx="180" cy="271" r="2" fill="#f3d98e" /><circle cx="239" cy="290" r="1.6" fill="#f3d98e" />
-            <circle cx="186" cy="306" r="1.3" fill="#f3d98e" /><circle cx="230" cy="350" r="1.5" fill="#f3d98e" />
-            <path d="M144 432 H278" stroke="#3b2025" stroke-width="8" />
+            <g class="room-art">
+              <rect x="138" y="222" width="143" height="210" rx="5" fill="#64232c" />
+              <rect x="151" y="235" width="117" height="184" fill="#9d3737" />
+              <rect x="161" y="245" width="97" height="164" fill="url(#roomSky)" />
+              <path d="M161 376 Q202 363 258 380 V409 H161Z" fill="#c1d9e6" opacity=".78" />
+              <path d="M161 387 Q192 378 221 387 T258 385 V409 H161Z" fill="#eef2ee" opacity=".8" />
+              <path d="M209.5 245 V409 M161 326 H258" stroke="#b96554" stroke-width="8" />
+              <path d="M145 222 Q164 236 171 247 V421 Q154 414 145 394Z M274 222 Q257 235 250 247 V421 Q267 411 274 394Z" fill="#a53b3d" />
+              <path d="M151 238 Q160 246 166 254 M267 238 Q260 246 255 254" fill="none" stroke="#d87b62" stroke-width="3" opacity=".7" />
+              <circle cx="180" cy="271" r="2" fill="#f3d98e" /><circle cx="239" cy="290" r="1.6" fill="#f3d98e" />
+              <circle cx="186" cy="306" r="1.3" fill="#f3d98e" /><circle cx="230" cy="350" r="1.5" fill="#f3d98e" />
+              <path d="M144 432 H278" stroke="#3b2025" stroke-width="8" />
+            </g>
+            <g class="room-trace trace-window" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect class="trace-path" pathLength="100" x="138" y="222" width="143" height="210" rx="5" />
+              <rect class="trace-path" pathLength="100" x="161" y="245" width="97" height="164" />
+              <path class="trace-path" pathLength="100" d="M209.5 245 V409 M161 326 H258 M144 432 H278" />
+              <path class="trace-path" pathLength="100" d="M145 222 Q164 236 171 247 V421 Q154 414 145 394Z M274 222 Q257 235 250 247 V421 Q267 411 274 394Z" />
+            </g>
           </g>
 
           <g class="room-rug">
-            <ellipse cx="594" cy="588" rx="354" ry="31" fill="#63232e" stroke="#b24b43" stroke-width="3" />
-            <ellipse cx="594" cy="585" rx="324" ry="20" fill="#a63d38" />
-            <path d="M284 586 Q594 613 904 586" fill="none" stroke="#e3b566" stroke-width="2" opacity=".9" />
-            <path d="M342 589 Q594 607 846 589" fill="none" stroke="#e3b566" stroke-width="1" opacity=".54" />
+            <g class="room-art">
+              <ellipse cx="594" cy="588" rx="354" ry="31" fill="#63232e" stroke="#b24b43" stroke-width="3" />
+              <ellipse cx="594" cy="585" rx="324" ry="20" fill="#a63d38" />
+              <path d="M284 586 Q594 613 904 586" fill="none" stroke="#e3b566" stroke-width="2" opacity=".9" />
+              <path d="M342 589 Q594 607 846 589" fill="none" stroke="#e3b566" stroke-width="1" opacity=".54" />
+            </g>
+            <g class="room-trace trace-rug" fill="none" stroke-linecap="round">
+              <ellipse class="trace-path" pathLength="100" cx="594" cy="588" rx="354" ry="31" />
+              <ellipse class="trace-path" pathLength="100" cx="594" cy="585" rx="324" ry="20" />
+            </g>
           </g>
 
           <g class="room-fireplace">
-            <ellipse class="fire-glow" cx="587" cy="549" rx="224" ry="50" fill="url(#firelight)" />
-            <ellipse cx="588" cy="575" rx="190" ry="23" fill="#8a3d31" />
-            <ellipse cx="588" cy="570" rx="164" ry="13" fill="#c57a4a" />
-            <rect x="433" y="409" width="307" height="18" rx="3" fill="#d4a46d" />
-            <rect x="452" y="427" width="269" height="134" fill="#71322e" />
-            <path d="M482 552 V474 Q482 451 505 451 H668 Q691 451 691 474 V552Z" fill="#1a1118" />
-            <path class="fire-main" d="M555 550 C530 525 554 505 568 488 C571 510 590 514 592 482 C629 510 636 529 612 551Z" fill="url(#hearth)" />
-            <path class="fire-core" d="M580 550 C570 531 586 522 592 510 C605 526 612 539 601 550Z" fill="#fff0a4" opacity=".9" />
-            <path d="M456 441 H718 M456 458 H477 M697 458 H718 M456 538 H477 M697 538 H718" stroke="#9a5140" stroke-width="4" opacity=".55" />
-            <path d="M420 408 Q448 386 476 407 T534 407 T592 407 T650 407 T708 407 T756 408" fill="none" stroke="#234b34" stroke-width="11" stroke-linecap="round" />
-            <circle cx="455" cy="400" r="4" fill="#df5946" /><circle cx="513" cy="404" r="4" fill="#e7c463" />
-            <circle cx="569" cy="400" r="4" fill="#d94a40" /><circle cx="629" cy="404" r="4" fill="#edca6c" />
-            <circle cx="688" cy="400" r="4" fill="#d94a40" /><circle cx="738" cy="405" r="4" fill="#e7c463" />
+            <g class="room-art">
+              <ellipse class="fire-glow" cx="587" cy="549" rx="224" ry="50" fill="url(#firelight)" />
+              <ellipse cx="588" cy="575" rx="190" ry="23" fill="#8a3d31" />
+              <ellipse cx="588" cy="570" rx="164" ry="13" fill="#c57a4a" />
+              <rect x="433" y="409" width="307" height="18" rx="3" fill="#d4a46d" />
+              <rect x="452" y="427" width="269" height="134" fill="#71322e" />
+              <path d="M482 552 V474 Q482 451 505 451 H668 Q691 451 691 474 V552Z" fill="#1a1118" />
+              <path class="fire-main" d="M555 550 C530 525 554 505 568 488 C571 510 590 514 592 482 C629 510 636 529 612 551Z" fill="url(#hearth)" />
+              <path class="fire-core" d="M580 550 C570 531 586 522 592 510 C605 526 612 539 601 550Z" fill="#fff0a4" opacity=".9" />
+              <path d="M456 441 H718 M456 458 H477 M697 458 H718 M456 538 H477 M697 538 H718" stroke="#9a5140" stroke-width="4" opacity=".55" />
+              <path d="M420 408 Q448 386 476 407 T534 407 T592 407 T650 407 T708 407 T756 408" fill="none" stroke="#234b34" stroke-width="11" stroke-linecap="round" />
+              <circle cx="455" cy="400" r="4" fill="#df5946" /><circle cx="513" cy="404" r="4" fill="#e7c463" />
+              <circle cx="569" cy="400" r="4" fill="#d94a40" /><circle cx="629" cy="404" r="4" fill="#edca6c" />
+              <circle cx="688" cy="400" r="4" fill="#d94a40" /><circle cx="738" cy="405" r="4" fill="#e7c463" />
+            </g>
+            <g class="room-trace trace-fireplace" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect class="trace-path" pathLength="100" x="433" y="409" width="307" height="18" rx="3" />
+              <rect class="trace-path" pathLength="100" x="452" y="427" width="269" height="134" />
+              <path class="trace-path" pathLength="100" d="M482 552 V474 Q482 451 505 451 H668 Q691 451 691 474 V552Z" />
+              <path class="trace-path" pathLength="100" d="M420 408 Q448 386 476 407 T534 407 T592 407 T650 407 T708 407 T756 408" />
+            </g>
           </g>
 
           <g class="room-wreath">
-            <circle cx="588" cy="295" r="54" fill="none" stroke="#1e593b" stroke-width="16" />
-            <circle cx="588" cy="295" r="40" fill="none" stroke="#397247" stroke-width="5" stroke-dasharray="2 8" />
-            <g fill="#f4d37a">
-              <circle class="wreath-light light-a" cx="550" cy="269" r="3" /><circle class="wreath-light light-b" cx="576" cy="244" r="3" />
-              <circle class="wreath-light light-c" cx="610" cy="251" r="3" /><circle class="wreath-light light-d" cx="634" cy="278" r="3" />
-              <circle class="wreath-light light-e" cx="625" cy="315" r="3" /><circle class="wreath-light light-f" cx="590" cy="337" r="3" />
-              <circle class="wreath-light light-g" cx="557" cy="319" r="3" /><circle class="wreath-light light-h" cx="541" cy="292" r="3" />
+            <g class="room-art">
+              <circle cx="588" cy="295" r="54" fill="none" stroke="#1e593b" stroke-width="16" />
+              <circle cx="588" cy="295" r="40" fill="none" stroke="#397247" stroke-width="5" stroke-dasharray="2 8" />
+              <g fill="#f4d37a">
+                <circle class="wreath-light light-a" cx="550" cy="269" r="3" /><circle class="wreath-light light-b" cx="576" cy="244" r="3" />
+                <circle class="wreath-light light-c" cx="610" cy="251" r="3" /><circle class="wreath-light light-d" cx="634" cy="278" r="3" />
+                <circle class="wreath-light light-e" cx="625" cy="315" r="3" /><circle class="wreath-light light-f" cx="590" cy="337" r="3" />
+                <circle class="wreath-light light-g" cx="557" cy="319" r="3" /><circle class="wreath-light light-h" cx="541" cy="292" r="3" />
+              </g>
+              <path d="M577 339 Q588 323 599 339 L611 352 Q599 355 588 347 Q577 355 565 352Z" fill="#a63e3b" />
+              <circle cx="588" cy="344" r="5" fill="#d56854" />
             </g>
-            <path d="M577 339 Q588 323 599 339 L611 352 Q599 355 588 347 Q577 355 565 352Z" fill="#a63e3b" />
-            <circle cx="588" cy="344" r="5" fill="#d56854" />
+            <g class="room-trace trace-wreath" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <circle class="trace-path" pathLength="100" cx="588" cy="295" r="54" />
+              <circle class="trace-path" pathLength="100" cx="588" cy="295" r="40" />
+              <path class="trace-path" pathLength="100" d="M577 339 Q588 323 599 339 L611 352 Q599 355 588 347 Q577 355 565 352Z" />
+            </g>
           </g>
 
           <g class="room-tree">
-            <path d="M935 221 L893 293 L918 289 L870 361 L900 355 L850 430 L887 421 L832 505 H1038 L982 421 L1018 430 L968 355 L999 361 L950 289 L977 293Z" fill="#15563b" stroke="#267246" stroke-width="3" stroke-linejoin="round" />
-            <path d="M936 242 C900 288 965 303 903 341 C873 360 976 372 891 412 C858 429 969 441 875 486 M937 255 C976 296 913 311 976 349 C1007 368 905 381 990 421 C1020 437 915 450 1005 491" fill="none" stroke="#bd423c" stroke-width="4" stroke-linecap="round" />
-            <path class="tree-star" d="M934 211 L939 224 L953 225 L942 234 L946 248 L934 240 L922 248 L926 234 L915 225 L929 224Z" fill="#efcd73" />
-            <g fill="#efc766" stroke="#7d382b" stroke-width="1.5">
-              <circle class="tree-light light-a" cx="914" cy="312" r="6" /><circle class="tree-light light-b" cx="955" cy="335" r="6" />
-              <circle class="tree-light light-c" cx="892" cy="382" r="6" /><circle class="tree-light light-d" cx="973" cy="401" r="6" />
-              <circle class="tree-light light-e" cx="917" cy="447" r="6" /><circle class="tree-light light-f" cx="950" cy="470" r="6" />
+            <g class="room-art">
+              <path d="M935 221 L893 293 L918 289 L870 361 L900 355 L850 430 L887 421 L832 505 H1038 L982 421 L1018 430 L968 355 L999 361 L950 289 L977 293Z" fill="#15563b" stroke="#267246" stroke-width="3" stroke-linejoin="round" />
+              <path d="M936 242 C900 288 965 303 903 341 C873 360 976 372 891 412 C858 429 969 441 875 486 M937 255 C976 296 913 311 976 349 C1007 368 905 381 990 421 C1020 437 915 450 1005 491" fill="none" stroke="#bd423c" stroke-width="4" stroke-linecap="round" />
+              <path class="tree-star" d="M934 211 L939 224 L953 225 L942 234 L946 248 L934 240 L922 248 L926 234 L915 225 L929 224Z" fill="#efcd73" />
+              <g fill="#efc766" stroke="#7d382b" stroke-width="1.5">
+                <circle class="tree-light light-a" cx="914" cy="312" r="6" /><circle class="tree-light light-b" cx="955" cy="335" r="6" />
+                <circle class="tree-light light-c" cx="892" cy="382" r="6" /><circle class="tree-light light-d" cx="973" cy="401" r="6" />
+                <circle class="tree-light light-e" cx="917" cy="447" r="6" /><circle class="tree-light light-f" cx="950" cy="470" r="6" />
+              </g>
+              <g fill="#e75a4a"><circle cx="948" cy="286" r="5" /><circle cx="887" cy="348" r="5" /><circle cx="999" cy="366" r="5" /><circle cx="939" cy="417" r="5" /></g>
+              <rect x="923" y="503" width="27" height="53" fill="#68402f" />
+              <rect x="814" y="553" width="67" height="48" rx="3" fill="#a93e3a" />
+              <path d="M847 553 V601 M814 575 H881" stroke="#e7c86f" stroke-width="4" />
+              <path d="M799 563 H842 V602 H799Z" fill="#d0a34f" />
+              <path d="M820 563 V602 M799 582 H842" stroke="#f0db9b" stroke-width="3" />
             </g>
-            <g fill="#e75a4a"><circle cx="948" cy="286" r="5" /><circle cx="887" cy="348" r="5" /><circle cx="999" cy="366" r="5" /><circle cx="939" cy="417" r="5" /></g>
-            <rect x="923" y="503" width="27" height="53" fill="#68402f" />
-            <rect x="814" y="553" width="67" height="48" rx="3" fill="#a93e3a" />
-            <path d="M847 553 V601 M814 575 H881" stroke="#e7c86f" stroke-width="4" />
-            <path d="M799 563 H842 V602 H799Z" fill="#d0a34f" />
-            <path d="M820 563 V602 M799 582 H842" stroke="#f0db9b" stroke-width="3" />
+            <g class="room-trace trace-tree" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path class="trace-path" pathLength="100" d="M935 221 L893 293 L918 289 L870 361 L900 355 L850 430 L887 421 L832 505 H1038 L982 421 L1018 430 L968 355 L999 361 L950 289 L977 293Z" />
+              <rect class="trace-path" pathLength="100" x="923" y="503" width="27" height="53" />
+              <rect class="trace-path" pathLength="100" x="814" y="553" width="67" height="48" rx="3" />
+              <path class="trace-path" pathLength="100" d="M799 563 H842 V602 H799Z" />
+            </g>
           </g>
 
           <g class="room-greeting" filter="url(#titleGlow)">
-            <text x="600" y="88" text-anchor="middle" fill="#f1cb70" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="62" font-style="italic">Merry Christmas</text>
-            <path d="M418 108 H500 M700 108 H782" stroke="#d8b978" stroke-width="1" opacity=".65" />
-            <circle cx="600" cy="107" r="3" fill="#f1cb70" />
+            <text class="greeting-text" x="600" y="88" text-anchor="middle" fill="#f1cb70" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="62" font-style="italic">Merry Christmas</text>
+            <g class="greeting-accents">
+              <path d="M418 108 H500 M700 108 H782" stroke="#d8b978" stroke-width="1" opacity=".65" />
+              <circle cx="600" cy="107" r="3" fill="#f1cb70" />
+            </g>
+          </g>
+
+          <circle class="impact-glow" id="impactGlow" cx="0" cy="0" r="0" fill="url(#impactBloom)" opacity="0" pointer-events="none" />
+          <g class="magic-trail" id="magicTrail" pointer-events="none"></g>
+          <g class="magic-orb" id="magicOrb" opacity="0" pointer-events="none">
+            <circle r="44" fill="url(#magicOrbOuter)" />
+            <circle r="15" fill="url(#magicOrbCore)" />
+            <path class="magic-orb-star" d="M0 -11 L2.2 -2.2 L11 0 L2.2 2.2 L0 11 L-2.2 2.2 L-11 0 L-2.2 -2.2 Z" fill="#fffdf2" opacity=".92" />
           </g>
         </svg>
         <p class="sequence-caption">MỘT ĐÊM GIÁNG SINH ĐANG DẦN SÁNG LÊN</p>
       </div>
       <button class="sequence-skip" id="sequenceSkip" type="button" hidden>Bỏ qua phần dựng cảnh <span aria-hidden="true">↗</span></button>
+      <button class="reopen-letter" id="reopenLetter" type="button" hidden>Mở lại lá thư <span aria-hidden="true">✉</span></button>
       <button class="snow-toggle scene-snow-control" id="snowToggle" type="button" aria-pressed="true">
         <span class="toggle-snow-icon" aria-hidden="true">❄</span>
         <span id="snowLabel">Tuyết đang rơi</span>
@@ -207,7 +278,7 @@
         </a>
       </footer>
 
-      <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+      <dialog class="letter-dialog" id="letterDialog" closedby="none" aria-labelledby="letterTitle">
         <div class="letter-stack">
           <div class="letter-underlay" aria-hidden="true"></div>
           <article class="letter-card">
