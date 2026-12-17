@@ -30,8 +30,6 @@ let sequenceFrame = 0;
 let writingTimer;
 let letterShown = false;
 let resumeTyping = null;
-let autoReopenCount = 0;
-let lastAutoReopenAt = 0;
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SVG_NS = "http://www.w3.org/2000/svg";
 const SEQUENCE_DURATION = 15800;
@@ -562,22 +560,8 @@ function finishOpeningSequence() {
 
 sequenceSkip.addEventListener("click", finishOpeningSequence);
 reopenLetter.addEventListener("click", showLetterModal);
-window.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && dialog.open) event.preventDefault();
-}, { capture: true });
-dialog.addEventListener("cancel", (event) => event.preventDefault());
 dialog.addEventListener("close", () => {
-  if (!letterShown) return;
-  const now = performance.now();
-  autoReopenCount = now - lastAutoReopenAt < 400 ? autoReopenCount + 1 : 0;
-  lastAutoReopenAt = now;
-  if (autoReopenCount < 4) {
-    try {
-      showLetterModal();
-      return;
-    } catch {}
-  }
-  reopenLetter.hidden = false;
+  if (letterShown) reopenLetter.hidden = false;
 });
 snowToggle.addEventListener("click", () => {
   snowing = !snowing;
