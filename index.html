@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Một tấm thiệp Giáng sinh nhỏ, gửi đến em với tất cả sự ấm áp."
+    />
+    <meta name="theme-color" content="#102b27" />
+    <title>Một lời chúc mùa đông — Merry Christmas</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="scene" data-page="home">
+      <canvas class="snow" id="snow" aria-hidden="true"></canvas>
+      <div class="grain" aria-hidden="true"></div>
+
+      <div class="opening-sequence" id="openingSequence" hidden aria-hidden="true">
+        <div class="sequence-stars"></div>
+        <svg class="sequence-room" viewBox="0 0 1200 700" role="presentation">
+          <defs>
+            <linearGradient id="roomSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#10203b" />
+              <stop offset="1" stop-color="#20344a" />
+            </linearGradient>
+            <linearGradient id="hearth" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ef522c" />
+              <stop offset=".58" stop-color="#f9a13f" />
+              <stop offset="1" stop-color="#ffe48c" />
+            </linearGradient>
+            <radialGradient id="firelight">
+              <stop offset="0" stop-color="#e95a28" stop-opacity=".52" />
+              <stop offset="1" stop-color="#e95a28" stop-opacity="0" />
+            </radialGradient>
+            <filter id="titleGlow" x="-30%" y="-80%" width="160%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+
+          <rect width="1200" height="700" fill="#0a0a12" />
+          <ellipse cx="605" cy="574" rx="500" ry="140" fill="#4d1e29" opacity=".2" />
+          <path d="M0 575 Q320 553 620 579 Q920 601 1200 562 V700 H0Z" fill="#130e18" />
+          <path d="M0 606 Q360 583 675 609 T1200 592" fill="none" stroke="#41232b" stroke-width="2" opacity=".34" />
+          <g fill="#edd79b" opacity=".55">
+            <circle cx="90" cy="125" r="1.6" /><circle cx="355" cy="193" r="1.2" />
+            <circle cx="520" cy="86" r="1.5" /><circle cx="724" cy="154" r="1.4" />
+            <circle cx="1015" cy="103" r="1.5" /><circle cx="1104" cy="226" r="1.1" />
+          </g>
+
+          <g class="room-window">
+            <rect x="138" y="222" width="143" height="210" rx="5" fill="#64232c" />
+            <rect x="151" y="235" width="117" height="184" fill="#9d3737" />
+            <rect x="161" y="245" width="97" height="164" fill="url(#roomSky)" />
+            <path d="M161 376 Q202 363 258 380 V409 H161Z" fill="#c1d9e6" opacity=".78" />
+            <path d="M161 387 Q192 378 221 387 T258 385 V409 H161Z" fill="#eef2ee" opacity=".8" />
+            <path d="M209.5 245 V409 M161 326 H258" stroke="#b96554" stroke-width="8" />
+            <path d="M145 222 Q164 236 171 247 V421 Q154 414 145 394Z M274 222 Q257 235 250 247 V421 Q267 411 274 394Z" fill="#a53b3d" />
+            <path d="M151 238 Q160 246 166 254 M267 238 Q260 246 255 254" fill="none" stroke="#d87b62" stroke-width="3" opacity=".7" />
+            <circle cx="180" cy="271" r="2" fill="#f3d98e" /><circle cx="239" cy="290" r="1.6" fill="#f3d98e" />
+            <circle cx="186" cy="306" r="1.3" fill="#f3d98e" /><circle cx="230" cy="350" r="1.5" fill="#f3d98e" />
+            <path d="M144 432 H278" stroke="#3b2025" stroke-width="8" />
+          </g>
+
+          <g class="room-rug">
+            <ellipse cx="594" cy="588" rx="354" ry="31" fill="#63232e" stroke="#b24b43" stroke-width="3" />
+            <ellipse cx="594" cy="585" rx="324" ry="20" fill="#a63d38" />
+            <path d="M284 586 Q594 613 904 586" fill="none" stroke="#e3b566" stroke-width="2" opacity=".9" />
+            <path d="M342 589 Q594 607 846 589" fill="none" stroke="#e3b566" stroke-width="1" opacity=".54" />
+          </g>
+
+          <g class="room-fireplace">
+            <ellipse class="fire-glow" cx="587" cy="549" rx="224" ry="50" fill="url(#firelight)" />
+            <ellipse cx="588" cy="575" rx="190" ry="23" fill="#8a3d31" />
+            <ellipse cx="588" cy="570" rx="164" ry="13" fill="#c57a4a" />
+            <rect x="433" y="409" width="307" height="18" rx="3" fill="#d4a46d" />
+            <rect x="452" y="427" width="269" height="134" fill="#71322e" />
+            <path d="M482 552 V474 Q482 451 505 451 H668 Q691 451 691 474 V552Z" fill="#1a1118" />
+            <path class="fire-main" d="M555 550 C530 525 554 505 568 488 C571 510 590 514 592 482 C629 510 636 529 612 551Z" fill="url(#hearth)" />
+            <path class="fire-core" d="M580 550 C570 531 586 522 592 510 C605 526 612 539 601 550Z" fill="#fff0a4" opacity=".9" />
+            <path d="M456 441 H718 M456 458 H477 M697 458 H718 M456 538 H477 M697 538 H718" stroke="#9a5140" stroke-width="4" opacity=".55" />
+            <path d="M420 408 Q448 386 476 407 T534 407 T592 407 T650 407 T708 407 T756 408" fill="none" stroke="#234b34" stroke-width="11" stroke-linecap="round" />
+            <circle cx="455" cy="400" r="4" fill="#df5946" /><circle cx="513" cy="404" r="4" fill="#e7c463" />
+            <circle cx="569" cy="400" r="4" fill="#d94a40" /><circle cx="629" cy="404" r="4" fill="#edca6c" />
+            <circle cx="688" cy="400" r="4" fill="#d94a40" /><circle cx="738" cy="405" r="4" fill="#e7c463" />
+          </g>
+
+          <g class="room-wreath">
+            <circle cx="588" cy="295" r="54" fill="none" stroke="#1e593b" stroke-width="16" />
+            <circle cx="588" cy="295" r="40" fill="none" stroke="#397247" stroke-width="5" stroke-dasharray="2 8" />
+            <g fill="#f4d37a">
+              <circle class="wreath-light light-a" cx="550" cy="269" r="3" /><circle class="wreath-light light-b" cx="576" cy="244" r="3" />
+              <circle class="wreath-light light-c" cx="610" cy="251" r="3" /><circle class="wreath-light light-d" cx="634" cy="278" r="3" />
+              <circle class="wreath-light light-e" cx="625" cy="315" r="3" /><circle class="wreath-light light-f" cx="590" cy="337" r="3" />
+              <circle class="wreath-light light-g" cx="557" cy="319" r="3" /><circle class="wreath-light light-h" cx="541" cy="292" r="3" />
+            </g>
+            <path d="M577 339 Q588 323 599 339 L611 352 Q599 355 588 347 Q577 355 565 352Z" fill="#a63e3b" />
+            <circle cx="588" cy="344" r="5" fill="#d56854" />
+          </g>
+
+          <g class="room-tree">
+            <path d="M935 221 L893 293 L918 289 L870 361 L900 355 L850 430 L887 421 L832 505 H1038 L982 421 L1018 430 L968 355 L999 361 L950 289 L977 293Z" fill="#15563b" stroke="#267246" stroke-width="3" stroke-linejoin="round" />
+            <path d="M936 242 C900 288 965 303 903 341 C873 360 976 372 891 412 C858 429 969 441 875 486 M937 255 C976 296 913 311 976 349 C1007 368 905 381 990 421 C1020 437 915 450 1005 491" fill="none" stroke="#bd423c" stroke-width="4" stroke-linecap="round" />
+            <path class="tree-star" d="M934 211 L939 224 L953 225 L942 234 L946 248 L934 240 L922 248 L926 234 L915 225 L929 224Z" fill="#efcd73" />
+            <g fill="#efc766" stroke="#7d382b" stroke-width="1.5">
+              <circle class="tree-light light-a" cx="914" cy="312" r="6" /><circle class="tree-light light-b" cx="955" cy="335" r="6" />
+              <circle class="tree-light light-c" cx="892" cy="382" r="6" /><circle class="tree-light light-d" cx="973" cy="401" r="6" />
+              <circle class="tree-light light-e" cx="917" cy="447" r="6" /><circle class="tree-light light-f" cx="950" cy="470" r="6" />
+            </g>
+            <g fill="#e75a4a"><circle cx="948" cy="286" r="5" /><circle cx="887" cy="348" r="5" /><circle cx="999" cy="366" r="5" /><circle cx="939" cy="417" r="5" /></g>
+            <rect x="923" y="503" width="27" height="53" fill="#68402f" />
+            <rect x="814" y="553" width="67" height="48" rx="3" fill="#a93e3a" />
+            <path d="M847 553 V601 M814 575 H881" stroke="#e7c86f" stroke-width="4" />
+            <path d="M799 563 H842 V602 H799Z" fill="#d0a34f" />
+            <path d="M820 563 V602 M799 582 H842" stroke="#f0db9b" stroke-width="3" />
+          </g>
+
+          <g class="room-greeting" filter="url(#titleGlow)">
+            <text x="600" y="88" text-anchor="middle" fill="#f1cb70" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="62" font-style="italic">Merry Christmas</text>
+            <path d="M418 108 H500 M700 108 H782" stroke="#d8b978" stroke-width="1" opacity=".65" />
+            <circle cx="600" cy="107" r="3" fill="#f1cb70" />
+          </g>
+        </svg>
+        <p class="sequence-caption">MỘT ĐÊM GIÁNG SINH ĐANG DẦN SÁNG LÊN</p>
+      </div>
+      <button class="sequence-skip" id="sequenceSkip" type="button" hidden>Bỏ qua phần dựng cảnh <span aria-hidden="true">↗</span></button>
+      <button class="snow-toggle scene-snow-control" id="snowToggle" type="button" aria-pressed="true">
+        <span class="toggle-snow-icon" aria-hidden="true">❄</span>
+        <span id="snowLabel">Tuyết đang rơi</span>
+      </button>
+
+      <header class="topbar">
+        <a class="wordmark" href="#home" aria-label="Thiệp Giáng sinh">
+          <span class="wordmark-star" aria-hidden="true">✳</span>
+          <span>GỬI EM, MÙA ĐÔNG NÀY</span>
+        </a>
+      </header>
+
+      <section class="hero" id="home" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> MỘT TẤM THIỆP NHỎ, MỘT MÙA YÊU THƯƠNG</p>
+          <h1 id="heroTitle">Tặng em,<br /><em>mùa đông này</em></h1>
+          <p class="intro">
+            Ngoài kia tuyết khẽ rơi, còn trong này có một lời chúc đang chờ được
+            mở ra.
+          </p>
+          <div class="signature">
+            <span class="signature-line"></span>
+            <span>được viết riêng cho em</span>
+          </div>
+        </div>
+
+        <div class="card-stage">
+          <div class="orbit orbit-one" aria-hidden="true"></div>
+          <div class="orbit orbit-two" aria-hidden="true"></div>
+
+          <div class="envelope-wrap">
+            <div class="letter-peek" aria-hidden="true">
+              <span class="peek-stamp">25<br /><small>DEC</small></span>
+              <span class="peek-script">merry<br />christmas</span>
+              <span class="peek-star">✦</span>
+            </div>
+            <div class="envelope" id="envelope" aria-hidden="true">
+              <div class="envelope-back"></div>
+              <div class="envelope-paper"></div>
+              <div class="envelope-front-left"></div>
+              <div class="envelope-front-right"></div>
+              <div class="envelope-front-bottom"></div>
+              <div class="envelope-flap"></div>
+              <div class="wax-seal" aria-hidden="true">
+                <span>✦</span>
+              </div>
+            </div>
+            <span class="envelope-shadow" aria-hidden="true"></span>
+            <span class="sparkle sparkle-a" aria-hidden="true">✧</span>
+            <span class="sparkle sparkle-b" aria-hidden="true">✦</span>
+            <span class="sparkle sparkle-c" aria-hidden="true">✧</span>
+          </div>
+
+          <a class="open-button" href="?page=2" aria-label="Sang trang 2 để xem cảnh Giáng sinh và mở lời chúc">
+            <span class="button-icon" aria-hidden="true">✉</span>
+            <span>Mở lời chúc</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="side-note" aria-hidden="true">
+          <span class="side-note-star">✦</span>
+          <span>ấm áp<br />từ những<br />điều nhỏ bé</span>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>CHRISTMAS, WITH LOVE</span>
+        <a class="page-next" href="?page=2" aria-label="Sang trang 2, xem cảnh Giáng sinh">
+          <span>TRANG TIẾP</span>
+          <span class="page-next-arrow" aria-hidden="true">→</span>
+        </a>
+      </footer>
+
+      <dialog class="letter-dialog" id="letterDialog" aria-labelledby="letterTitle">
+        <div class="letter-stack">
+          <div class="letter-underlay" aria-hidden="true"></div>
+          <article class="letter-card">
+          <div class="notebook-holes" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="paper-clip" aria-hidden="true"></span>
+          <div class="heart-note" aria-hidden="true"><span>♡</span></div>
+          <div class="letter-topline">
+            <span>A LITTLE CHRISTMAS NOTE</span>
+            <span class="letter-snowflake" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+                  <path d="M20 4v32M6.2 12l27.6 16M6.2 28l27.6-16" />
+                  <path d="m20 4-3.4 4M20 4l3.4 4m-3.4 28-3.4-4m3.4 4 3.4-4" />
+                  <path d="m33.8 28-5-.4m5 .4-2.5-4.4M6.2 12l5 .4M6.2 12l2.5 4.4" />
+                  <path d="m33.8 12-5 .4m5-.4-2.5 4.4M6.2 28l5-.4m-5 .4 2.5-4.4" />
+                </g>
+                <circle cx="20" cy="20" r="1.7" fill="#d3ad64" />
+              </svg>
+            </span>
+          </div>
+          <div class="letter-rule"><span>✦</span></div>
+          <p class="letter-date">GỬI EM,</p>
+          <h2 id="letterTitle">merry christmas <span>🎉</span></h2>
+          <div class="letter-body">
+            <p>
+              Sắp đến ngày lễ giáng sinh, trời không lạnh cho lắm nhưng vẫn mang
+              theo áo khoác nha, lỡ đâu ông già noel xuất hiện cho chúng ta một
+              mùa giáng sinh an lành.
+            </p>
+            <p>
+              Gửi em một vài lời chúc nho nhỏ. Chúc em có một giáng sinh an lành,
+              ấm áp, ngập tràn những yêu thương và cùng những điều hạnh phúc nhất.
+              Mong em sẽ luôn nở nụ cười cười xinh trên môi, và mong rằng những
+              điều tốt đẹp sẽ đến bên em nha ♡!
+            </p>
+          </div>
+          <div class="letter-signoff">
+            <span class="signoff-branch" aria-hidden="true">✧</span>
+            <p>GIÁNG SINH VUI VẺ</p>
+            <span class="signoff-heart" aria-hidden="true">♡</span>
+          </div>
+          <div class="letter-bottomline">
+            <span>VỚI TẤT CẢ SỰ ẤM ÁP</span>
+            <span class="snowflake-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.1">
+                  <path d="M20 4v32M6.2 12l27.6 16M6.2 28l27.6-16" />
+                  <path d="m20 4-3.4 4M20 4l3.4 4m-3.4 28-3.4-4m3.4 4 3.4-4" />
+                  <path d="m33.8 28-5-.4m5 .4-2.5-4.4M6.2 12l5 .4M6.2 12l2.5 4.4" />
+                  <path d="m33.8 12-5 .4m5-.4-2.5 4.4M6.2 28l5-.4m-5 .4 2.5-4.4" />
+                </g>
+                <circle cx="20" cy="20" r="1.7" fill="#d3ad64" />
+              </svg>
+            </span>
+          </div>
+          </article>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>
