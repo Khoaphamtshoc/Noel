@@ -312,7 +312,7 @@ h1 em { color: #d9bb84; font-weight: 500; }
 .letter-rule { display: flex; align-items: center; gap: 12px; margin: 15px 0 18px; color: #aa8648; }
 .letter-rule::before, .letter-rule::after { height: 1px; flex: 1; content: ""; background: rgba(153, 121, 69, .31); }
 .letter-rule span { font-size: 11px; }
-.letter-date { margin: 0 0 8px; color: #a25548; font-size: 8px; letter-spacing: .15em; }
+.letter-date { margin: 0 0 8px; color: #a25548; font-size: 10px; letter-spacing: .15em; }
 .letter-card h2 { margin: 0; color: #2c473b; font: 600 clamp(31px, 6vw, 42px)/1.12 var(--serif); letter-spacing: -.03em; opacity: 0; transform: translateY(8px); }
 .letter-dialog[data-letter-visible="true"] .letter-card h2 { animation: letter-heading-in .68s cubic-bezier(.2,.75,.25,1) .3s both; }
 .letter-card h2 span { display: inline-block; font: 30px var(--sans); vertical-align: 4px; }
@@ -325,7 +325,7 @@ h1 em { color: #d9bb84; font-weight: 500; }
 .letter-signoff p { margin: 0; font: 700 11px var(--sans); letter-spacing: .22em; }
 .signoff-branch { color: #b49352; font-size: 17px; }
 .signoff-heart { color: #a94a40; font: 21px var(--serif); }
-.letter-bottomline { padding-top: 12px; border-top: 1px solid rgba(178, 133, 133, .28); font-size: 7px; }
+.letter-bottomline { padding-top: 12px; border-top: 1px solid rgba(178, 133, 133, .28); font-size: 9px; }
 .letter-bottomline .snowflake-mark { display: inline-flex; width: 17px; height: 17px; flex: 0 0 auto; color: #78aebb; filter: drop-shadow(0 0 4px rgba(104, 164, 179, .25)); animation: snowflake-drift 5.2s ease-in-out 1.2s infinite; }
 
 .scene.is-opening .envelope-flap { transform: rotateX(180deg); filter: brightness(.86); }
@@ -386,7 +386,7 @@ h1 em { color: #d9bb84; font-weight: 500; }
   .heart-note span { font-size: 18px; }
   .letter-topline { padding-right: 38px; font-size: 7px; }
   .letter-rule { margin: 17px 0 20px; }
-  .letter-date { font-size: 7px; }
+  .letter-date { font-size: 9px; }
   .letter-body { margin-top: 17px; font-size: 13px; line-height: 1.68; }
   .letter-body p { margin-bottom: 14px; }
   .letter-signoff { margin: 18px 0 15px; }
